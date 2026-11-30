@@ -15,7 +15,7 @@ export default function Flipbook({
 }) {
   const stageRef = useRef(null);
   const turnContainerRef = useRef(null);
-  const [pageSize, setPageSize] = useState({ w: 420, h: 593 });
+  const [pageSize, setPageSize] = useState({ w: 593, h: 420 });
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [turningPage, setTurningPage] = useState(null);
   const dragRef = useRef(null);

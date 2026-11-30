@@ -136,18 +136,26 @@ export default function App() {
     }));
   }, [pages]);
 
-  // Autoplay interval
+  // Autoplay interval: start first flip after 1s, then continue at AUTOPLAY_MS
   useEffect(() => {
     if (!autoplay) return;
-    const id = setInterval(() => {
+    const step = () => {
       if (flip.isAnimating) return;
       if (flip.canNext) {
         flip.next('br');
       } else {
         flip.reset();
       }
-    }, AUTOPLAY_MS);
-    return () => clearInterval(id);
+    };
+    let id;
+    const startTimer = setTimeout(() => {
+      step();
+      id = setInterval(step, AUTOPLAY_MS);
+    }, 1000);
+    return () => {
+      clearTimeout(startTimer);
+      if (id) clearInterval(id);
+    };
   }, [autoplay, flip]);
 
   // Keyboard shortcuts
