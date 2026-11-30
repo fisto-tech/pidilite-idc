@@ -21,14 +21,13 @@ export const catalogue = {
 
   // Reading order = flip order.
   pages: [
-    { src: '/pages/motor-maintenance-1.svg', title: 'Motor Maintenance 1' },
-    { src: '/pages/motor-maintenance.svg', title: 'Motor Maintenance' },
-    { src: '/pages/page-1-test.svg', title: 'Page 3' },
-    { src: '/pages/blank.svg', title: 'Page 4' },
-    { src: '/pages/blank.svg', title: 'Page 5' },
-    { src: '/pages/blank.svg', title: 'Page 6' },
-    { src: '/pages/blank.svg', title: 'Page 7' },
-    { src: '/pages/blank.svg', title: 'Page 8' },
+    { title: 'Home' },
+    { title: 'About' },
+    { src: '/pages/motor-maintenance-1.svg', title: 'Motor' },
+    { src: '/pages/compressor-maintenance.svg', title: 'Compressor' },
+    { src: '/pages/gearbox-maintenance.svg', title: 'Gearbox' },
+    { src: '/pages/pump-maintenance.svg', title: 'Pump' },
+    { title: 'Contact' },
   ],
 
   /**
@@ -39,12 +38,12 @@ export const catalogue = {
    */
   contents: [
     { label: 'Home', page: 1 },
-    { label: 'About Us', page: 2 },
+    { label: 'About', page: 2 },
     { label: 'Motor', page: 3 },
-    { label: 'Pump', page: 4 },
+    { label: 'Compressor', page: 4 },
     { label: 'Gearbox', page: 5 },
-    { label: 'Compressor', page: 6 },
-    { label: 'Contact Us', page: 7 },
+    { label: 'Pump', page: 6 },
+    { label: 'Contact', page: 7 },
   ],
 };
 

@@ -12,6 +12,7 @@ export default function Flipbook({
   hardcover = false,
   focusGroup,
   onToast,
+  onCardClick,
 }) {
   const stageRef = useRef(null);
   const turnContainerRef = useRef(null);
@@ -122,9 +123,9 @@ export default function Flipbook({
         height: totalH,
         page: initialPageRef.current,
         elevation: 60,
-        gradients: true,
+        gradients: false,
         duration: 800,
-        acceleration: false,
+        acceleration: true,
         display: isWide ? 'double' : 'single',
         when: {
           turning: function (e, page) {
@@ -403,6 +404,7 @@ export default function Flipbook({
                   reveal={currentPages.includes(idx)}
                   pendingReveal={!currentPages.includes(idx)}
                   revealTrigger={revealCount}
+                  onCardClick={onCardClick}
                   style={{ width: '100%', height: '100%', position: 'absolute', inset: 0 }}
                 />
               </div>

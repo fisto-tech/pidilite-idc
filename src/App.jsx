@@ -7,6 +7,7 @@ import ContentsModal from './components/ContentsModal';
 import ThumbnailsModal from './components/ThumbnailsModal';
 import ShareModal from './components/ShareModal';
 import Modal from './components/Modal';
+import ProductModal from './components/ProductModal';
 import {
   IconBook,
   IconMenu,
@@ -41,6 +42,7 @@ export default function App() {
   const [toastMsg, setToastMsg] = useState(null);
   const [pageInput, setPageInput] = useState(null);
   const [selectedCard, setSelectedCard] = useState(null);
+  const [selectedProduct, setSelectedProduct] = useState(null);
   const toastTimer = useRef(null);
 
   const flip = useFlipbook(pages.length, { duration: 860 });
@@ -404,6 +406,7 @@ export default function App() {
         hardcover={false}
         focusGroup={focusGroup}
         onToast={showToast}
+        onCardClick={setSelectedProduct}
       />
 
       {/* Table of Contents Popup Modal */}
@@ -435,6 +438,11 @@ export default function App() {
         title={`${catalogue.issuer} — ${catalogue.title}`}
         description={`Explore the interactive ${catalogue.title} (${catalogue.subtitle}) digital flipbook catalogue:`}
         toast={showToast}
+      />
+
+      <ProductModal
+        product={selectedProduct}
+        onClose={() => setSelectedProduct(null)}
       />
 
       {/* Dummy Product Card Modal */}

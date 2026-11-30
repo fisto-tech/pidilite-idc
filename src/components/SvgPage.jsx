@@ -15,6 +15,7 @@ export default function SvgPage({
   reveal = false,
   pendingReveal = false,
   revealTrigger = 0,
+  onCardClick,
 }) {
   const hostRef = useRef(null);
   const [revealing, setRevealing] = useState(false);
@@ -26,6 +27,16 @@ export default function SvgPage({
     if (!host) return;
 
     host.innerHTML = '';
+    if (!src) {
+      const placeholder = document.createElement('div');
+      placeholder.style.cssText =
+        'width:100%;height:100%;display:grid;place-items:center;font-size:clamp(24px,3vw,42px);font-weight:700;color:#0d3357;letter-spacing:0.02em;';
+      placeholder.textContent = label || '';
+      host.appendChild(placeholder);
+      onReady?.();
+      return;
+    }
+
     loadSvg(src)
       .then((svg) => {
         if (cancelled || !hostRef.current) return;
@@ -65,7 +76,7 @@ export default function SvgPage({
     });
     const timer = setTimeout(() => {
       setRevealing(false);
-    }, 1350);
+    }, 2000);
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(timer);
@@ -73,15 +84,26 @@ export default function SvgPage({
   }, [src, reveal, revealTrigger]);
 
   const handleClick = (e) => {
-    const card = e.target.closest?.('[id^="product-card"]');
+    const card = e.target.closest?.('[data-group-id^="product_card"]');
     if (!card || !hostRef.current) return;
     e.stopPropagation();
     const wasSelected = card.classList.contains('is-selected');
     hostRef.current
-      .querySelectorAll('[id^="product-card"].is-selected')
+      .querySelectorAll('[data-group-id^="product_card"].is-selected')
       .forEach((el) => el.classList.remove('is-selected'));
     if (!wasSelected) {
       card.classList.add('is-selected');
+      const id = card.getAttribute('data-group-id') || '';
+      const texts = Array.from(card.querySelectorAll('text'))
+        .map((t) => t.textContent?.trim())
+        .filter(Boolean);
+      onCardClick?.({
+        id,
+        title: texts[0] || id.replace(/_/g, ' '),
+        details: texts.slice(1),
+      });
+    } else {
+      onCardClick?.(null);
     }
   };
 
