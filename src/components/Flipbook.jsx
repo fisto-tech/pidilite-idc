@@ -43,11 +43,10 @@ export default function Flipbook({
     if (!el) return;
 
     const measure = () => {
-      const rect = el.getBoundingClientRect();
-      const padX = isWide ? 88 : 24;
-      const padY = isWide ? 8 : 24;
-      const availW = Math.max(240, rect.width - padX);
-      const availH = Math.max(300, rect.height - padY);
+      const padX = isWide ? 88 : 16;
+      const padY = isWide ? 8 : 16;
+      const availW = Math.max(240, el.clientWidth - padX);
+      const availH = Math.max(200, el.clientHeight - padY);
 
       const cols = isWide ? 2 : 1;
       const maxPageW = availW / cols;

@@ -6,6 +6,7 @@ import Flipbook from './components/Flipbook';
 import ContentsModal from './components/ContentsModal';
 import ThumbnailsModal from './components/ThumbnailsModal';
 import ShareModal from './components/ShareModal';
+import Modal from './components/Modal';
 import {
   IconBook,
   IconMenu,
@@ -39,6 +40,7 @@ export default function App() {
   const [focusGroup, setFocusGroup] = useState(null);
   const [toastMsg, setToastMsg] = useState(null);
   const [pageInput, setPageInput] = useState(null);
+  const [selectedCard, setSelectedCard] = useState(null);
   const toastTimer = useRef(null);
 
   const flip = useFlipbook(pages.length, { duration: 860 });
@@ -264,13 +266,31 @@ export default function App() {
     return window.location.href;
   }, []);
 
+  const tocItems = useMemo(
+    () =>
+      catalogue.contents ||
+      pages.map((p, idx) => ({
+        label: p.title,
+        page: idx + 1,
+      })),
+    [pages]
+  );
+
   return (
-    <div className="app">
-      {/* External Top Bar & Controls (outside the flipbook, in the same window) */}
-      <header className="topbar">
-        <div className="brand">
+    <div
+      className="app"
+      onClick={(e) => {
+        const card = e.target.closest?.('[id^="product_card"]');
+        if (card) {
+          setSelectedCard(card.id);
+        }
+      }}
+    >
+      {/* Left Dock: Table of Contents, Zoom & Fullscreen Controls, Page Number */}
+      <aside className="left-dock" aria-label="Catalogue navigation and controls">
+        <div className="left-dock__brand">
           <div className="brand__mark" aria-hidden="true">
-            <IconBook width={20} height={20} />
+            <IconBook width={18} height={18} />
           </div>
           <div className="brand__text">
             <div className="brand__title">
@@ -282,100 +302,42 @@ export default function App() {
           </div>
         </div>
 
-        <nav className="toolbar" aria-label="Catalogue controls">
-          <button
-            type="button"
-            className="tool"
-            onClick={() => setTocOpen(true)}
-            aria-haspopup="dialog"
-            aria-expanded={tocOpen}
-            title="Table of contents"
-          >
-            <IconMenu />
-            <span className="tool__label">Contents</span>
-          </button>
+        <div className="left-dock__controls">
+          <div className="left-dock__zoom" role="group" aria-label="Zoom controls">
+            <button
+              type="button"
+              className="tool"
+              onClick={zoomOut}
+              disabled={zoom <= ZOOM_MIN}
+              aria-label="Zoom out"
+              title="Zoom out (-)"
+            >
+              <IconZoomOut />
+            </button>
+            <button
+              type="button"
+              className="tool zoom-readout"
+              onClick={resetZoom}
+              title="Reset zoom (0)"
+              aria-label={`Current zoom ${Math.round(zoom * 100)} percent. Click to reset.`}
+            >
+              {Math.round(zoom * 100)}%
+            </button>
+            <button
+              type="button"
+              className="tool"
+              onClick={zoomIn}
+              disabled={zoom >= ZOOM_MAX}
+              aria-label="Zoom in"
+              title="Zoom in (+)"
+            >
+              <IconZoomIn />
+            </button>
+          </div>
 
           <button
             type="button"
-            className="tool"
-            onClick={() => setThumbsOpen(true)}
-            aria-haspopup="dialog"
-            aria-expanded={thumbsOpen}
-            title="Page thumbnails"
-          >
-            <IconGrid />
-            <span className="tool__label">Thumbnails</span>
-          </button>
-
-          <button
-            type="button"
-            className="tool"
-            aria-pressed={autoplay}
-            onClick={() => {
-              setAutoplay((a) => {
-                const nextState = !a;
-                showToast(nextState ? 'Autoplay enabled' : 'Autoplay paused');
-                return nextState;
-              });
-            }}
-            title={autoplay ? 'Pause autoplay' : 'Start autoplay'}
-          >
-            {autoplay ? <IconPause /> : <IconPlay />}
-            <span className="tool__label">
-              {autoplay ? 'Autoplay On' : 'Autoplay'}
-            </span>
-          </button>
-
-          <div className="tool-divider" aria-hidden="true" />
-
-          <button
-            type="button"
-            className="tool"
-            onClick={zoomOut}
-            disabled={zoom <= ZOOM_MIN}
-            aria-label="Zoom out"
-            title="Zoom out (-)"
-          >
-            <IconZoomOut />
-          </button>
-
-          <button
-            type="button"
-            className="tool zoom-readout"
-            onClick={resetZoom}
-            title="Reset zoom (0)"
-            aria-label={`Current zoom ${Math.round(zoom * 100)} percent. Click to reset.`}
-          >
-            {Math.round(zoom * 100)}%
-          </button>
-
-          <button
-            type="button"
-            className="tool"
-            onClick={zoomIn}
-            disabled={zoom >= ZOOM_MAX}
-            aria-label="Zoom in"
-            title="Zoom in (+)"
-          >
-            <IconZoomIn />
-          </button>
-
-          <div className="tool-divider" aria-hidden="true" />
-
-          <button
-            type="button"
-            className="tool"
-            onClick={toggleBgm}
-            aria-pressed={bgmOn}
-            title={bgmOn ? 'Mute background music' : 'Play background music'}
-          >
-            {bgmOn ? <IconVolumeOn /> : <IconVolumeOff />}
-            <span className="tool__label">BGM</span>
-          </button>
-
-          <button
-            type="button"
-            className="tool"
+            className="tool left-dock__fullscreen"
             onClick={toggleFullscreen}
             aria-pressed={isFullscreen}
             title={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
@@ -383,34 +345,9 @@ export default function App() {
             {isFullscreen ? <IconExitFullscreen /> : <IconFullscreen />}
             <span className="tool__label">{isFullscreen ? 'Exit' : 'Fullscreen'}</span>
           </button>
+        </div>
 
-          <button
-            type="button"
-            className="tool"
-            onClick={() => setShareOpen(true)}
-            aria-haspopup="dialog"
-            aria-expanded={shareOpen}
-            title="Share catalogue"
-          >
-            <IconShare />
-            <span className="tool__label">Share</span>
-          </button>
-        </nav>
-      </header>
-
-      {/* Flipbook Stage */}
-      <Flipbook
-        pages={pages}
-        flip={flip}
-        zoom={zoom}
-        hardcover={false}
-        focusGroup={focusGroup}
-        onToast={showToast}
-      />
-
-      {/* Floating Page Indicator (bottom-left) */}
-      <div className="pager-dock">
-        <div className="pager">
+        <div className="left-dock__pager">
           <span>PAGE</span>
           <input
             type="text"
@@ -439,7 +376,39 @@ export default function App() {
           />
           <span>/ {totalPagesStr}</span>
         </div>
-      </div>
+
+        <div className="left-dock__toc-header">Table of Contents</div>
+        <nav className="left-dock__toc" aria-label="Table of contents">
+          {tocItems.map((item) => {
+            const isActive = currentPageNum === item.page;
+            return (
+              <button
+                key={`${item.page}-${item.label}`}
+                type="button"
+                className={`left-dock__toc-item ${isActive ? 'is-active' : ''}`}
+                onClick={() => {
+                  setAutoplay(false);
+                  flip.goToPage(item.page - 1);
+                  if (item.target) setFocusGroup(item.target);
+                }}
+              >
+                <span className="left-dock__toc-num">{String(item.page).padStart(2, '0')}</span>
+                <span className="left-dock__toc-label">{item.label}</span>
+              </button>
+            );
+          })}
+        </nav>
+      </aside>
+
+      {/* Flipbook Stage */}
+      <Flipbook
+        pages={pages}
+        flip={flip}
+        zoom={zoom}
+        hardcover={false}
+        focusGroup={focusGroup}
+        onToast={showToast}
+      />
 
       {/* Table of Contents Popup Modal */}
       <ContentsModal
@@ -471,6 +440,22 @@ export default function App() {
         description={`Explore the interactive ${catalogue.title} (${catalogue.subtitle}) digital flipbook catalogue:`}
         toast={showToast}
       />
+
+      {/* Dummy Product Card Modal */}
+      <Modal
+        open={Boolean(selectedCard)}
+        onClose={() => setSelectedCard(null)}
+        title={selectedCard ? selectedCard.replace(/_/g, ' ').toUpperCase() : 'Product Details'}
+      >
+        <div style={{ padding: '4px 0 8px', color: 'var(--ink-2)', lineHeight: 1.6 }}>
+          <p style={{ margin: '0 0 12px' }}>
+            Dummy product details modal for <strong>{selectedCard}</strong>.
+          </p>
+          <p style={{ margin: 0, fontSize: '13px', color: 'var(--muted)' }}>
+            Product specifications, application notes, and pack sizes will appear here.
+          </p>
+        </div>
+      </Modal>
 
       {toastMsg && (
         <div className="toast" role="status" aria-live="polite">
