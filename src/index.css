@@ -191,7 +191,7 @@ button { font-family: inherit; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 2px clamp(12px, 3vw, 40px) 10px;
+  padding: 0 clamp(12px, 3vw, 40px);
   min-height: 0;
   overflow: hidden;
 }
@@ -882,8 +882,8 @@ button { font-family: inherit; }
   color: #fff;
 }
 .navbtn:disabled { opacity: 0; pointer-events: none; cursor: default; }
-.navbtn--prev { left: clamp(-6px, 1vw, 26px); }
-.navbtn--next { right: clamp(-6px, 1vw, 26px); }
+.navbtn--prev { left: clamp(4px, 0.8vw, 14px); }
+.navbtn--next { right: clamp(4px, 0.8vw, 14px); }
 
 @media (max-width: 899px) {
   .pager-dock { display: none; }
@@ -1346,11 +1346,15 @@ button { font-family: inherit; }
   animation: cardPopIn 0.55s var(--ease-soft) both;
   cursor: pointer !important;
   pointer-events: auto !important;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 [id^="product_card"] * {
   pointer-events: auto !important;
   cursor: pointer !important;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 [id^="product_card"]:hover {
@@ -1518,4 +1522,59 @@ button { font-family: inherit; }
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* Product card staggered reveal & click interactivity */
+[id^="product-card"] {
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.22s ease, filter 0.22s ease, opacity 0.22s ease;
+}
+
+[id^="product-card"]:hover {
+  transform: translateY(-3px) scale(1.02);
+  filter: drop-shadow(0 8px 14px rgba(8, 33, 58, 0.22));
+}
+
+[id^="product-card"].is-selected {
+  transform: translateY(-4px) scale(1.03);
+  filter: drop-shadow(0 10px 18px rgba(21, 101, 192, 0.42));
+}
+
+.page-svg--pending [id^="product-card"] {
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+}
+
+.page-svg--reveal [id^="product-card"] {
+  animation: productCardReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#product-card { animation-delay: 0.05s; }
+#product-card_2 { animation-delay: 0.11s; }
+#product-card_3 { animation-delay: 0.17s; }
+#product-card_4 { animation-delay: 0.23s; }
+#product-card_5 { animation-delay: 0.29s; }
+#product-card_6 { animation-delay: 0.35s; }
+#product-card_7 { animation-delay: 0.41s; }
+#product-card_8 { animation-delay: 0.47s; }
+#product-card_9 { animation-delay: 0.53s; }
+#product-card_10 { animation-delay: 0.59s; }
+
+@keyframes productCardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+[data-group-id="product_card_1"] {
+  cursor: pointer;
+  background: red;
 }

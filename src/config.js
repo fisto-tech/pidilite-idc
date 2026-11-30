@@ -21,9 +21,9 @@ export const catalogue = {
 
   // Reading order = flip order.
   pages: [
-    { src: '/pages/page-1-test.svg', title: 'Motor Maintenance' },
-    { src: '/pages/blank.svg', title: 'Page 2' },
-    { src: '/pages/blank.svg', title: 'Page 3' },
+    { src: '/pages/motor-maintenance-1.svg', title: 'Motor Maintenance 1' },
+    { src: '/pages/motor-maintenance.svg', title: 'Motor Maintenance' },
+    { src: '/pages/page-1-test.svg', title: 'Page 3' },
     { src: '/pages/blank.svg', title: 'Page 4' },
     { src: '/pages/blank.svg', title: 'Page 5' },
     { src: '/pages/blank.svg', title: 'Page 6' },
@@ -37,7 +37,15 @@ export const catalogue = {
    * Keys starting with `#` jump to a group inside an SVG, e.g.
    *   { label: 'Meridian lamp', page: 4, target: '#p-meridian' }
    */
-  contents: null,
+  contents: [
+    { label: 'Home', page: 1 },
+    { label: 'About Us', page: 2 },
+    { label: 'Motor', page: 3 },
+    { label: 'Pump', page: 4 },
+    { label: 'Gearbox', page: 5 },
+    { label: 'Compressor', page: 6 },
+    { label: 'Contact Us', page: 7 },
+  ],
 };
 
 export const THEME = {

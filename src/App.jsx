@@ -279,9 +279,10 @@ export default function App() {
   return (
     <div
       className="app"
-      onClick={(e) => {
+      onPointerUpCapture={(e) => {
         const card = e.target.closest?.('[id^="product_card"]');
         if (card) {
+          e.stopPropagation();
           setSelectedCard(card.id);
         }
       }}
@@ -289,18 +290,35 @@ export default function App() {
       {/* Left Dock: Table of Contents, Zoom & Fullscreen Controls, Page Number */}
       <aside className="left-dock" aria-label="Catalogue navigation and controls">
         <div className="left-dock__brand">
-          <div className="brand__mark" aria-hidden="true">
-            <IconBook width={18} height={18} />
-          </div>
-          <div className="brand__text">
-            <div className="brand__title">
-              {catalogue.issuer} — {catalogue.title}
-            </div>
-            <div className="brand__sub">
-              {catalogue.subtitle} · {catalogue.edition}
-            </div>
-          </div>
+          <img
+            src="/pidilite-mro-logo.webp"
+            alt={`${catalogue.issuer} — ${catalogue.title}`}
+            className="left-dock__logo"
+            style={{ width: '100%', height: 'auto', maxHeight: '76px', objectFit: 'contain', display: 'block' }}
+          />
         </div>
+
+        <div className="left-dock__toc-header">Table of Contents</div>
+        <nav className="left-dock__toc" aria-label="Table of contents">
+          {tocItems.map((item) => {
+            const isActive = currentPageNum === item.page;
+            return (
+              <button
+                key={`${item.page}-${item.label}`}
+                type="button"
+                className={`left-dock__toc-item ${isActive ? 'is-active' : ''}`}
+                onClick={() => {
+                  setAutoplay(false);
+                  flip.goToPage(item.page - 1);
+                  if (item.target) setFocusGroup(item.target);
+                }}
+              >
+                <span className="left-dock__toc-num">{String(item.page).padStart(2, '0')}</span>
+                <span className="left-dock__toc-label">{item.label}</span>
+              </button>
+            );
+          })}
+        </nav>
 
         <div className="left-dock__controls">
           <div className="left-dock__zoom" role="group" aria-label="Zoom controls">
@@ -376,28 +394,6 @@ export default function App() {
           />
           <span>/ {totalPagesStr}</span>
         </div>
-
-        <div className="left-dock__toc-header">Table of Contents</div>
-        <nav className="left-dock__toc" aria-label="Table of contents">
-          {tocItems.map((item) => {
-            const isActive = currentPageNum === item.page;
-            return (
-              <button
-                key={`${item.page}-${item.label}`}
-                type="button"
-                className={`left-dock__toc-item ${isActive ? 'is-active' : ''}`}
-                onClick={() => {
-                  setAutoplay(false);
-                  flip.goToPage(item.page - 1);
-                  if (item.target) setFocusGroup(item.target);
-                }}
-              >
-                <span className="left-dock__toc-num">{String(item.page).padStart(2, '0')}</span>
-                <span className="left-dock__toc-label">{item.label}</span>
-              </button>
-            );
-          })}
-        </nav>
       </aside>
 
       {/* Flipbook Stage */}

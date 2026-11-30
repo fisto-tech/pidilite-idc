@@ -72,6 +72,19 @@ export default function SvgPage({
     };
   }, [src, reveal, revealTrigger]);
 
+  const handleClick = (e) => {
+    const card = e.target.closest?.('[id^="product-card"]');
+    if (!card || !hostRef.current) return;
+    e.stopPropagation();
+    const wasSelected = card.classList.contains('is-selected');
+    hostRef.current
+      .querySelectorAll('[id^="product-card"].is-selected')
+      .forEach((el) => el.classList.remove('is-selected'));
+    if (!wasSelected) {
+      card.classList.add('is-selected');
+    }
+  };
+
   return (
     <div
       ref={hostRef}
@@ -81,6 +94,7 @@ export default function SvgPage({
       style={style}
       role="img"
       aria-label={label || 'Catalogue page'}
+      onClick={handleClick}
     />
   );
 }
