@@ -1,6 +1,51 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { loadSvg } from '../lib/svgLoader';
 
+const CARD_DELAYS = {
+  product_card_1: 0.80,
+  product_card_2: 1.37,
+  product_card_3: 1.94,
+  product_card_4: 2.51,
+  product_card_5: 3.08,
+  product_card_6: 3.65,
+  product_card_7: 4.22,
+  product_card_8: 4.79,
+  product_card_8_2: 5.05,
+  product_card_9: 5.36,
+  product_card_10: 5.93,
+  product_card_11: 6.50,
+  product_card_2_2: 6.50,
+  product_card_11_2: 7.07,
+  product_card_12: 7.07,
+};
+
+function syncDashedLineDelays(svg) {
+  const cards = Array.from(svg.querySelectorAll('[data-group-id^="product_card"]')).map((el) => {
+    const b = el.getBBox();
+    const id = el.getAttribute('data-group-id') || '';
+    return { id, delay: CARD_DELAYS[id] ?? 0.80, b };
+  });
+  if (!cards.length) return;
+
+  svg.querySelectorAll('[data-group-id^="dashed_lines_"], [id^="dashed_lines_"]').forEach((line) => {
+    const lb = line.getBBox();
+    const lx = lb.x + lb.width / 2;
+    const ly = lb.y + lb.height / 2;
+    let best = cards[0];
+    let bestDist = Infinity;
+    for (const c of cards) {
+      const dx = Math.max(c.b.x - lx, 0, lx - (c.b.x + c.b.width));
+      const dy = Math.max(c.b.y - ly, 0, ly - (c.b.y + c.b.height));
+      const dist = Math.hypot(dx, dy);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = c;
+      }
+    }
+    line.style.animationDelay = `${(best.delay + 0.32).toFixed(2)}s, ${(best.delay + 0.65).toFixed(2)}s`;
+  });
+}
+
 /**
  * Renders one catalogue page as an inline, live SVG (never rasterised).
  * When `reveal` is true (on active spread pages), triggers separate staggered
@@ -42,6 +87,7 @@ export default function SvgPage({
         if (cancelled || !hostRef.current) return;
         hostRef.current.innerHTML = '';
         hostRef.current.appendChild(svg);
+        syncDashedLineDelays(svg);
         onReady?.();
       })
       .catch((err) => {
@@ -76,12 +122,12 @@ export default function SvgPage({
     });
     const timer = setTimeout(() => {
       setRevealing(false);
-    }, 3100);
+    }, 8000);
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(timer);
     };
-  }, [src, reveal, revealTrigger]);
+  }, [src, reveal]);
 
   const handleClick = (e) => {
     const address = e.target.closest?.('[data-group-id="contact-address"]');

@@ -44,6 +44,7 @@ export default function App() {
   const [selectedCard, setSelectedCard] = useState(null);
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 750);
@@ -312,8 +313,25 @@ export default function App() {
         </div>
       )}
 
+      {/* Floating expand button when left sidebar is collapsed */}
+      {sidebarCollapsed && (
+        <button
+          type="button"
+          className="left-dock-expand"
+          onClick={() => setSidebarCollapsed(false)}
+          aria-label="Expand sidebar"
+          title="Expand sidebar"
+        >
+          <iconify-icon icon="mdi:chevron-right" width="20" height="20" />
+        </button>
+      )}
+
       {/* Left Dock: Table of Contents, Zoom & Fullscreen Controls, Page Number */}
-      <aside className="left-dock" aria-label="Catalogue navigation and controls">
+      <aside
+        className={`left-dock ${sidebarCollapsed ? 'is-collapsed' : ''}`}
+        aria-label="Catalogue navigation and controls"
+        aria-hidden={sidebarCollapsed}
+      >
         <div className="left-dock__brand">
           <img
             src="/pidilite-mro-logo.webp"
@@ -321,6 +339,15 @@ export default function App() {
             className="left-dock__logo"
             style={{ width: '100%', height: 'auto', maxHeight: '76px', objectFit: 'contain', display: 'block' }}
           />
+          <button
+            type="button"
+            className="left-dock__collapse-btn"
+            onClick={() => setSidebarCollapsed(true)}
+            aria-label="Collapse sidebar"
+            title="Collapse sidebar"
+          >
+            <iconify-icon icon="mdi:chevron-left" width="18" height="18" />
+          </button>
         </div>
 
         <div className="left-dock__toc-header">Table of Contents</div>

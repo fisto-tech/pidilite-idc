@@ -52,11 +52,13 @@
 <use xlink:href="#stroke6_2105_688" fill="#D9D9D9"/>
 <use xlink:href="#stroke6_2105_688" fill="url(#paint7_linear_2105_688)"/>
 </g>
-<text id="home-title" fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto" font-size="62" font-style="italic" font-weight="bold" letter-spacing="0em"><tspan x="518.329" y="271.691">INDUSTRIAL</tspan></text>
-<text id="home-title_2" fill="url(#paint8_linear_2105_688)" style="white-space: pre" xml:space="preserve" font-family="Roboto" font-size="62" font-style="italic" font-weight="bold" letter-spacing="0em"><tspan x="830.359" y="271.691">PRODUCTS</tspan></text>
+<g id="Frame 1171276677">
+<text id="home-title" fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto" font-size="62" font-style="italic" font-weight="bold" letter-spacing="0em"><tspan x="594" y="271.691">GMRO</tspan></text>
+<text id="home-title_2" fill="url(#paint8_linear_2105_688)" style="white-space: pre" xml:space="preserve" font-family="Roboto" font-size="62" font-style="italic" font-weight="bold" letter-spacing="0em"><tspan x="761.109" y="271.691">SOLUTIONS</tspan></text>
+</g>
 <g id="home-subtitle">
-<text fill="url(#paint9_linear_2105_688)" style="white-space: pre" xml:space="preserve" font-family="Roboto" font-size="48" font-style="italic" font-weight="600" letter-spacing="0em"><tspan x="492.328" y="94.4062">EXPERIENCE THE WIDE RANGE OF&#x2028;</tspan><tspan x="572.766" y="150.406">GENERAL MAINTENANCE</tspan></text>
-<text fill="black" fill-opacity="0.2" style="white-space: pre" xml:space="preserve" font-family="Roboto" font-size="48" font-style="italic" font-weight="600" letter-spacing="0em"><tspan x="492.328" y="94.4062">EXPERIENCE THE WIDE RANGE OF&#x2028;</tspan><tspan x="572.766" y="150.406">GENERAL MAINTENANCE</tspan></text>
+<text fill="url(#paint9_linear_2105_688)" style="white-space: pre" xml:space="preserve" font-family="Roboto" font-size="48" font-style="italic" font-weight="600" letter-spacing="0em"><tspan x="661.805" y="94.4062">PIDILITE ASSET&#10;</tspan><tspan x="563.484" y="150.406">MAINTENANCE PROGRAM</tspan></text>
+<text fill="black" fill-opacity="0.2" style="white-space: pre" xml:space="preserve" font-family="Roboto" font-size="48" font-style="italic" font-weight="600" letter-spacing="0em"><tspan x="661.805" y="94.4062">PIDILITE ASSET&#10;</tspan><tspan x="563.484" y="150.406">MAINTENANCE PROGRAM</tspan></text>
 </g>
 </g>
 <defs>
@@ -118,11 +120,11 @@
 <stop stop-color="#214480"/>
 <stop offset="1" stop-color="#12264B"/>
 </linearGradient>
-<linearGradient id="paint8_linear_2105_688" x1="792.004" y1="230.091" x2="769.548" y2="293.932" gradientUnits="userSpaceOnUse">
+<linearGradient id="paint8_linear_2105_688" x1="720.901" y1="230.091" x2="699.381" y2="294.658" gradientUnits="userSpaceOnUse">
 <stop stop-color="#F8C335"/>
 <stop offset="1" stop-color="#D19802"/>
 </linearGradient>
-<linearGradient id="paint9_linear_2105_688" x1="1114.23" y1="36.9423" x2="1109.81" y2="156.178" gradientUnits="userSpaceOnUse">
+<linearGradient id="paint9_linear_2105_688" x1="1046.31" y1="36.9423" x2="1040.62" y2="156.07" gradientUnits="userSpaceOnUse">
 <stop stop-color="#12264B"/>
 <stop offset="1" stop-color="#214480"/>
 </linearGradient>
