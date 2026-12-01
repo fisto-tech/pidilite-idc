@@ -60,7 +60,7 @@ export default function Flipbook({
         h = w / PAGE_RATIO;
       }
 
-      const scale = isWide ? 1 : 0.86;
+      const scale = window.innerWidth <= 768 ? 0.86 : 1;
       const nw = Math.round(w * scale);
       const nh = Math.round(h * scale);
       setPageSize({ w: nw, h: nh });
