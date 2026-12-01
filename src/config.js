@@ -22,8 +22,7 @@ export const catalogue = {
   // Reading order = flip order.
   pages: [
     { title: 'Home' },
-    { title: 'About' },
-    { src: '/pages/motor-maintenance-1.svg', title: 'Motor' },
+    { src: '/pages/motor-maintenance.svg', title: 'Motor' },
     { src: '/pages/compressor-maintenance.svg', title: 'Compressor' },
     { src: '/pages/gearbox-maintenance.svg', title: 'Gearbox' },
     { src: '/pages/pump-maintenance.svg', title: 'Pump' },
@@ -38,12 +37,11 @@ export const catalogue = {
    */
   contents: [
     { label: 'Home', page: 1 },
-    { label: 'About', page: 2 },
-    { label: 'Motor', page: 3 },
-    { label: 'Compressor', page: 4 },
-    { label: 'Gearbox', page: 5 },
-    { label: 'Pump', page: 6 },
-    { label: 'Contact', page: 7 },
+    { label: 'Motor', page: 2 },
+    { label: 'Compressor', page: 3 },
+    { label: 'Gearbox', page: 4 },
+    { label: 'Pump', page: 5 },
+    { label: 'Contact', page: 6 },
   ],
 };
 

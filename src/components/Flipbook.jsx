@@ -124,7 +124,7 @@ export default function Flipbook({
         page: initialPageRef.current,
         elevation: 60,
         gradients: false,
-        duration: 800,
+        duration: 1000,
         acceleration: true,
         display: isWide ? 'double' : 'single',
         when: {

@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { findProductByTitle } from '../data/products';
 
 const DEFAULT_FEATURES = [
   {
@@ -65,10 +66,13 @@ export default function ProductModal({ product, onClose }) {
 
   if (!product) return null;
 
-  const features = product.features || DEFAULT_FEATURES;
+  const matched = findProductByTitle(product.title);
+  const features = product.features || matched?.features || DEFAULT_FEATURES;
+  const displayTitle = matched?.title || product.title || 'Product';
   const note =
     product.note ||
-    `Use ${product.title || 'this product'} on suitable external motor components with the power disconnected.`;
+    matched?.note ||
+    `Use ${displayTitle} on suitable external motor components with the power disconnected.`;
 
   return (
     <div

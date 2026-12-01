@@ -76,7 +76,7 @@ export default function SvgPage({
     });
     const timer = setTimeout(() => {
       setRevealing(false);
-    }, 2000);
+    }, 2800);
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(timer);
