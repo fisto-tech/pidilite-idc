@@ -28,18 +28,26 @@ function syncDashedLineDelays(svg) {
   if (!cards.length) return;
 
   svg.querySelectorAll('[data-group-id^="dashed_lines_"], [id^="dashed_lines_"]').forEach((line) => {
-    const lb = line.getBBox();
-    const lx = lb.x + lb.width / 2;
-    const ly = lb.y + lb.height / 2;
+    const pts = [];
+    const pathEl = typeof line.getTotalLength === 'function' ? line : line.querySelector('path, line, polyline');
+    if (pathEl && typeof pathEl.getTotalLength === 'function' && typeof pathEl.getPointAtLength === 'function') {
+      const len = pathEl.getTotalLength();
+      pts.push(pathEl.getPointAtLength(0), pathEl.getPointAtLength(len));
+    } else {
+      const lb = line.getBBox();
+      pts.push({ x: lb.x, y: lb.y }, { x: lb.x + lb.width, y: lb.y + lb.height });
+    }
     let best = cards[0];
     let bestDist = Infinity;
     for (const c of cards) {
-      const dx = Math.max(c.b.x - lx, 0, lx - (c.b.x + c.b.width));
-      const dy = Math.max(c.b.y - ly, 0, ly - (c.b.y + c.b.height));
-      const dist = Math.hypot(dx, dy);
-      if (dist < bestDist) {
-        bestDist = dist;
-        best = c;
+      for (const p of pts) {
+        const dx = Math.max(c.b.x - p.x, 0, p.x - (c.b.x + c.b.width));
+        const dy = Math.max(c.b.y - p.y, 0, p.y - (c.b.y + c.b.height));
+        const dist = Math.hypot(dx, dy);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = c;
+        }
       }
     }
     line.style.animationDelay = `${(best.delay + 0.32).toFixed(2)}s, ${(best.delay + 0.65).toFixed(2)}s`;
@@ -87,7 +95,6 @@ export default function SvgPage({
         if (cancelled || !hostRef.current) return;
         hostRef.current.innerHTML = '';
         hostRef.current.appendChild(svg);
-        syncDashedLineDelays(svg);
         onReady?.();
       })
       .catch((err) => {
@@ -117,6 +124,8 @@ export default function SvgPage({
     setPreReveal(true);
     setRevealing(false);
     const raf = requestAnimationFrame(() => {
+      const svg = hostRef.current?.querySelector('svg');
+      if (svg) syncDashedLineDelays(svg);
       setPreReveal(false);
       setRevealing(true);
     });

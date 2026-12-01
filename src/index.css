@@ -2222,7 +2222,7 @@ button { font-family: inherit; }
 
 
 /* Mobile & tablet ProductModal responsive fix */
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .product-modal-backdrop {
     padding: 12px;
   }
@@ -2251,8 +2251,8 @@ button { font-family: inherit; }
 
   .product-modal__media {
     flex-shrink: 0;
-    height: 300px;
-    min-height: 300px;
+    height: clamp(220px, 38vw, 340px);
+    min-height: 220px;
     max-height: none;
     width: 100%;
   }
@@ -2260,5 +2260,21 @@ button { font-family: inherit; }
   .product-modal__tbody {
     max-height: none;
     overflow-y: visible;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .product-modal__card {
+    width: 98%;
+    max-width: 98%;
+  }
+
+  .product-modal__media {
+    height: 380px;
+    min-height: 380px;
+  }
+
+  .product-modal__info {
+    width: 100%;
   }
 }
