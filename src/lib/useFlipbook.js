@@ -78,10 +78,12 @@ export function useFlipbook(totalPages, { duration = 860 } = {}) {
       setTurned(to);
 
       clearTimeout(timer.current);
+      setTimeout(() => {
+        setRevealCount((c) => c + 1);
+      }, Math.round(duration * 0.8));
       timer.current = setTimeout(() => {
         setAnim(null);
         setIsAnimating(false);
-        setRevealCount((c) => c + 1);
       }, duration);
     },
     [maxTurn, isWide, leaves, totalPages, duration]

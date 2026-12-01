@@ -1594,7 +1594,7 @@ button { font-family: inherit; }
   transform-box: fill-box;
   transform-origin: center;
   animation:
-    productImageReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.60s both,
+    productImageReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.40s both,
     productImagePulse 3s ease-in-out 1.25s infinite;
 }
 
@@ -1918,7 +1918,7 @@ button { font-family: inherit; }
 }
 
 .page-svg--reveal [data-group-id="product_title"] {
-  animation: titleSlideIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+  animation: titleSlideIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
 }
 
 @keyframes titleSlideIn {
@@ -1956,7 +1956,7 @@ button { font-family: inherit; }
 }
 
 .page-svg--reveal [data-group-id="product-circular-line"] {
-  animation: ringReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.78s both;
+  animation: ringReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.52s both;
 }
 
 @keyframes ringReveal {
@@ -1976,7 +1976,7 @@ button { font-family: inherit; }
 }
 
 .page-svg--reveal [data-group-id^="dot_circle_"] {
-  animation: dotPopIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.96s both;
+  animation: dotPopIn 0.40s cubic-bezier(0.16, 1, 0.3, 1) 0.64s both;
 }
 
 @keyframes dotPopIn {
