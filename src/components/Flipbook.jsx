@@ -401,8 +401,8 @@ export default function Flipbook({
                 <SvgPage
                   src={p.src}
                   label={`Page ${idx + 1} — ${p.title}`}
-                  reveal={currentPages.includes(idx)}
-                  pendingReveal={!currentPages.includes(idx)}
+                  reveal={currentPages.includes(idx) && !flip.isAnimating}
+                  pendingReveal={!currentPages.includes(idx) || flip.isAnimating}
                   revealTrigger={revealCount}
                   onCardClick={onCardClick}
                   style={{ width: '100%', height: '100%', position: 'absolute', inset: 0 }}

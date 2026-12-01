@@ -195,7 +195,7 @@ export function useFlipbook(totalPages, { duration = 860 } = {}) {
       }
       setAnim(null);
       setIsAnimating(false);
-      setRevealCount((c) => c + 1);
+      // `turned` event will increment revealCount once the page flip completes.
     },
     [resolveTurnForPage]
   );
@@ -271,7 +271,7 @@ export function useFlipbook(totalPages, { duration = 860 } = {}) {
         setTurned(newTurned);
         setAnim(null);
         setIsAnimating(false);
-        setRevealCount((c) => c + 1);
+        // `turned` event will increment revealCount once the page flip completes.
       },
       []
     ),

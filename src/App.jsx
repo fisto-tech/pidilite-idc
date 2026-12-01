@@ -304,6 +304,15 @@ export default function App() {
         <nav className="left-dock__toc" aria-label="Table of contents">
           {tocItems.map((item) => {
             const isActive = currentPageNum === item.page;
+            const iconMap = {
+              Home: 'mdi:home-outline',
+              Motor: 'mdi:engine-outline',
+              Compressor: 'mdi:fan',
+              Gearbox: 'mdi:cog-outline',
+              Pump: 'mdi:water-pump',
+              Contact: 'mdi:phone-outline',
+            };
+            const iconName = iconMap[item.label] || 'mdi:file-document-outline';
             return (
               <button
                 key={`${item.page}-${item.label}`}
@@ -315,7 +324,7 @@ export default function App() {
                   if (item.target) setFocusGroup(item.target);
                 }}
               >
-                <span className="left-dock__toc-num">{String(item.page).padStart(2, '0')}</span>
+                <iconify-icon icon={iconName} width="16" height="16" style={{ flexShrink: 0 }} />
                 <span className="left-dock__toc-label">{item.label}</span>
               </button>
             );
