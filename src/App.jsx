@@ -43,6 +43,12 @@ export default function App() {
   const [pageInput, setPageInput] = useState(null);
   const [selectedCard, setSelectedCard] = useState(null);
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 750);
+    return () => clearTimeout(timer);
+  }, []);
   const toastTimer = useRef(null);
 
   const flip = useFlipbook(pages.length, { duration: 860 });
@@ -289,6 +295,23 @@ export default function App() {
         }
       }}
     >
+      {/* Branded Preloader */}
+      {loading && (
+        <div className="app-preloader" role="status" aria-label="Loading catalogue">
+          <div className="app-preloader__box">
+            <img
+              src="/pidilite-mro-logo.webp"
+              alt="Pidilite MRO"
+              className="app-preloader__logo"
+            />
+            <div className="app-preloader__bar">
+              <div className="app-preloader__fill" />
+            </div>
+            <div className="app-preloader__text">Loading Digital Catalogue…</div>
+          </div>
+        </div>
+      )}
+
       {/* Left Dock: Table of Contents, Zoom & Fullscreen Controls, Page Number */}
       <aside className="left-dock" aria-label="Catalogue navigation and controls">
         <div className="left-dock__brand">

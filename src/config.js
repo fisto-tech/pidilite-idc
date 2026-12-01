@@ -21,12 +21,12 @@ export const catalogue = {
 
   // Reading order = flip order.
   pages: [
-    { title: 'Home' },
+    { src: '/pages/home.svg', title: 'Home' },
     { src: '/pages/motor-maintenance.svg', title: 'Motor' },
     { src: '/pages/compressor-maintenance.svg', title: 'Compressor' },
     { src: '/pages/gearbox-maintenance.svg', title: 'Gearbox' },
     { src: '/pages/pump-maintenance.svg', title: 'Pump' },
-    { title: 'Contact' },
+    { src: '/pages/contact.svg', title: 'Contact' },
   ],
 
   /**

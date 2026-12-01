@@ -76,7 +76,7 @@ export default function SvgPage({
     });
     const timer = setTimeout(() => {
       setRevealing(false);
-    }, 2800);
+    }, 3100);
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(timer);
@@ -84,6 +84,13 @@ export default function SvgPage({
   }, [src, reveal, revealTrigger]);
 
   const handleClick = (e) => {
+    const address = e.target.closest?.('[data-group-id="contact-address"]');
+    if (address) {
+      e.stopPropagation();
+      window.open('https://maps.app.goo.gl/MKZatGTu76pncJuh7', '_blank', 'noopener,noreferrer');
+      return;
+    }
+
     const card = e.target.closest?.('[data-group-id^="product_card"]');
     if (!card || !hostRef.current) return;
     e.stopPropagation();

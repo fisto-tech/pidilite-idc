@@ -82,21 +82,26 @@ export default function ProductModal({ product, onClose }) {
       aria-label={product.title || 'Product Details'}
       onClick={onClose}
     >
+      <button
+        type="button"
+        className="product-modal__close"
+        onClick={onClose}
+        aria-label="Close popup"
+      >
+        <iconify-icon icon="mdi:close" width="24" height="24" />
+      </button>
+
       <div className="product-modal__card" onClick={(e) => e.stopPropagation()}>
-        <button
-          type="button"
-          className="product-modal__close"
-          onClick={onClose}
-          aria-label="Close popup"
-        >
-          <iconify-icon icon="mdi:close" width="22" height="22" />
-        </button>
 
         <div className="product-modal__shell">
           <div className="product-modal__media">
-            <img
-              src={product.image || '/pages/motor-maintenance.svg'}
-              alt={product.title || 'Product'}
+            <video
+              src={product.video || 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4'}
+              autoPlay
+              loop
+              muted
+              playsInline
+              controls
               className="product-modal__img"
             />
           </div>
