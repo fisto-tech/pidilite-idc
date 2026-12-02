@@ -59,8 +59,26 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 750);
-    return () => clearTimeout(timer);
+    let minDone = false;
+    let pageLoaded = document.readyState === 'complete';
+    const tryHide = () => {
+      if (minDone && pageLoaded) setLoading(false);
+    };
+    const minTimer = setTimeout(() => {
+      minDone = true;
+      tryHide();
+    }, 900);
+    const maxTimer = setTimeout(() => setLoading(false), 3500);
+    const onLoad = () => {
+      pageLoaded = true;
+      tryHide();
+    };
+    if (!pageLoaded) window.addEventListener('load', onLoad, { once: true });
+    return () => {
+      clearTimeout(minTimer);
+      clearTimeout(maxTimer);
+      window.removeEventListener('load', onLoad);
+    };
   }, []);
   const toastTimer = useRef(null);
 
