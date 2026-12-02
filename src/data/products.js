@@ -33,7 +33,7 @@ export const PRODUCTS = [
     aliases: ['araldite', 'araldite standard', 'araldite standard in'],
     title: 'Araldite® Standard IN (Two Component Epoxy Adhesive)',
     image: '/images/products/araldite.webp',
-    image: '/images/motor/araldite-standard.png',
+    image: '/images/products/araldite.webp',
     note: 'Mix resin and hardener thoroughly in equal parts before application. Allow full cure for maximum structural strength.',
     features: [
       { icon: 'mdi:square-outline', feature: 'High shear strength', benefit: 'Strong structural bonding capability' },
@@ -113,7 +113,7 @@ export const PRODUCTS = [
     aliases: ['m-seal rtv', 'rtv silicone', 'm seal rtv'],
     title: 'M-SEAL RTV SILICONE (RTV Silicone Sealant)',
     image: '/images/products/rtv-silicone.webp',
-    image: '/images/motor/m-seal-rtv-silicone.png',
+    image: '/images/products/rtv-silicone.webp',
     videos: {
       gearbox: '/videos/gearbox/m-seal-rtv-silicone.webm',
     },
