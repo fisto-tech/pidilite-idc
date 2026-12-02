@@ -61,12 +61,24 @@ export default function ProductModal({ product, onClose }) {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    const category = product.pageSrc?.includes('compressor')
+    ? 'compressor'
+    : product.pageSrc?.includes('gearbox')
+      ? 'gearbox'
+      : product.pageSrc?.includes('pump')
+        ? 'pump'
+        : 'motor';
+  const videoSrc = product.video || matched?.videos?.[category] || matched?.video;
+  const videoStartTime = product.videoStartTime ?? matched?.videoStartTime ?? 0;
+
+  return () => window.removeEventListener('keydown', onKey);
   }, [product, onClose]);
 
   if (!product) return null;
 
-  const matched = findProductByTitle(product.title);
+  const matched = findProductByTitle(
+    [product.title, ...(product.details || [])].join(' ')
+  );
   const useImage = shouldUseImageForProduct(product.pageSrc, matched?.key);
   const features = product.features || matched?.features || DEFAULT_FEATURES;
   const displayTitle = matched?.title || product.title || 'Product';
@@ -74,6 +86,16 @@ export default function ProductModal({ product, onClose }) {
     product.note ||
     matched?.note ||
     `Use ${displayTitle} on suitable external motor components with the power disconnected.`;
+
+  const category = product.pageSrc?.includes('compressor')
+    ? 'compressor'
+    : product.pageSrc?.includes('gearbox')
+      ? 'gearbox'
+      : product.pageSrc?.includes('pump')
+        ? 'pump'
+        : 'motor';
+  const videoSrc = product.video || matched?.videos?.[category] || matched?.video;
+  const videoStartTime = product.videoStartTime ?? matched?.videoStartTime ?? 0;
 
   return (
     <div
@@ -102,13 +124,19 @@ export default function ProductModal({ product, onClose }) {
                 alt={displayTitle}
                 className="product-modal__img"
               />
-            ) : (product.video || (product.pageSrc?.includes('compressor') && matched?.videos?.compressor) || matched?.video) ? (
+            ) : videoSrc ? (
               <video
-                src={product.video || (product.pageSrc?.includes('compressor') && matched?.videos?.compressor) || matched?.video}
+                key={videoSrc}
+                src={videoSrc}
                 autoPlay
                 loop
                 playsInline
                 controls
+                onLoadedMetadata={(e) => {
+                  if (videoStartTime > 0) {
+                    e.currentTarget.currentTime = videoStartTime;
+                  }
+                }}
                 className="product-modal__img"
               />
             ) : (product.image || matched?.image) ? (

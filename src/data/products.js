@@ -10,6 +10,10 @@ export const PRODUCTS = [
     title: 'Fevicol ANR 243 M (Medium Strength Threadlocker)',
     image: '/images/products/fevicol-anr-243.webp',
     video: '/videos/motor/fevicol-anr-243.webm',
+    videos: {
+      motor: '/videos/motor/fevicol-anr-243.webm',
+      gearbox: '/videos/gearbox/fevicol-anr-243.webm',
+    },
     note: 'Use on suitable metal threaded fasteners. Ensure surfaces are clean and free from heavy grease for optimal anaerobic curing.',
     features: [
       { icon: 'mdi:lock-outline', feature: 'Medium-strength anaerobic threadlocker', benefit: 'Secures threaded fasteners while allowing future dismantling with standard tools' },
@@ -48,6 +52,9 @@ export const PRODUCTS = [
     key: 'holdtite-liquid-sealant',
     aliases: ['holdtite', 'holdtite perfect'],
     title: 'Holdtite Perfect Liquid Sealant (Liquid Pipe Thread Sealant)',
+    videos: {
+      gearbox: '/videos/gearbox/holdtite-perfect.webm',
+    },
     note: 'Apply evenly on clean pipe threads before assembly. Suitable for MS, SS, and GI pipes.',
     features: [
       { icon: 'mdi:bottle-tonic-outline', feature: 'Single-component liquid sealant', benefit: 'Easy application without mixing' },
@@ -107,6 +114,9 @@ export const PRODUCTS = [
     title: 'M-SEAL RTV SILICONE (RTV Silicone Sealant)',
     image: '/images/products/rtv-silicone.webp',
     image: '/images/motor/m-seal-rtv-silicone.png',
+    videos: {
+      gearbox: '/videos/gearbox/m-seal-rtv-silicone.webm',
+    },
     note: 'Neutral cure formulation is non-corrosive to metal components. Forms a flexible in-place gasket.',
     features: [
       { icon: 'mdi:wrench-outline', feature: 'Single-component RTV sealant', benefit: 'Ready to use, no mixing required' },
@@ -129,6 +139,7 @@ export const PRODUCTS = [
     videos: {
       motor: '/videos/motor/rustolene.webm',
       compressor: '/videos/compressor/rustolene.webm',
+      gearbox: '/videos/gearbox/rustolene.webm',
     },
     note: 'Spray onto seized or rusted fasteners and allow a few minutes for penetration before dismantling.',
     features: [
@@ -172,6 +183,9 @@ export const PRODUCTS = [
     key: 'fevikwik-243',
     aliases: ['fevikwik 243', 'fevikwik'],
     title: 'Fevikwik 243 (Instant Cyanoacrylate Adhesive)',
+    videos: {
+      gearbox: '/videos/gearbox/fevikwik-243.webm',
+    },
     note: 'Apply sparingly to one surface and press parts together for a few seconds for instant bonding.',
     features: [
       { icon: 'mdi:flash-outline', feature: 'Sets in seconds', benefit: 'Fast repairs and assembly' },
@@ -190,6 +204,9 @@ export const PRODUCTS = [
     key: 'm-seal-metal-mend',
     aliases: ['m-seal metal mend', 'metal mend'],
     title: 'M-Seal Metal Mend (Steelputty)',
+    videos: {
+      gearbox: '/videos/gearbox/m-seal-metal-mend.webm',
+    },
     image: '/images/products/m-seal-metal-mend.webp',
     note: 'Knead the two-part putty until uniform in color before pressing onto clean, roughened metal surfaces.',
     features: [
@@ -228,7 +245,12 @@ export const PRODUCTS = [
     key: 'wd-40',
     aliases: ['wd-40', 'wd40'],
     title: 'WD-40 (Multi-Use Product)',
+    videoStartTime: 2.5,
     video: '/videos/motor/wd40.webm',
+    videos: {
+      motor: '/videos/motor/wd40.webm',
+      gearbox: '/videos/gearbox/wd40.webm',
+    },
     note: 'Use on suitable external motor components with the power disconnected. WD-40 Multi-Use Product is not a replacement for dedicated motor bearing grease.',
     features: [
       { icon: 'mdi:lock-open-outline', feature: 'Penetrates Stuck Parts', benefit: 'Frees seized nuts, bolts and mechanisms' },
