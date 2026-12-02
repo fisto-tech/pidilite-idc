@@ -12,6 +12,7 @@ export const PRODUCTS = [
     video: '/videos/motor/fevicol-anr-243.webm',
     videos: {
       motor: '/videos/motor/fevicol-anr-243.webm',
+      compressor: '/videos/motor/fevicol-anr-243.webm',
       gearbox: '/videos/gearbox/fevicol-anr-243.webm',
       pump: '/videos/pump/fevicol-anr-243.webm',
     },
@@ -54,7 +55,10 @@ export const PRODUCTS = [
     aliases: ['holdtite', 'holdtite perfect'],
     title: 'Holdtite Perfect Liquid Sealant (Liquid Pipe Thread Sealant)',
     videos: {
+      motor: '/videos/gearbox/holdtite-perfect.webm',
+      compressor: '/videos/gearbox/holdtite-perfect.webm',
       gearbox: '/videos/gearbox/holdtite-perfect.webm',
+      pump: '/videos/gearbox/holdtite-perfect.webm',
     },
     note: 'Apply evenly on clean pipe threads before assembly. Suitable for MS, SS, and GI pipes.',
     features: [
@@ -78,7 +82,9 @@ export const PRODUCTS = [
     video: '/videos/motor/fevicol-anr-574.webm',
     videos: {
       motor: '/videos/motor/fevicol-anr-574.webm',
+      compressor: '/videos/motor/fevicol-anr-574.webm',
       gearbox: '/videos/gearbox/fevicol-anr-574.webm',
+      pump: '/videos/motor/fevicol-anr-574.webm',
     },
     note: 'Apply a continuous bead on one flange face and assemble immediately. Cures anaerobically between metal flanges.',
     features: [
@@ -120,6 +126,8 @@ export const PRODUCTS = [
     image: '/images/products/rtv-silicone.webp',
     image: '/images/products/rtv-silicone.webp',
     videos: {
+      motor: '/videos/gearbox/m-seal-rtv-silicone.webm',
+      compressor: '/videos/gearbox/m-seal-rtv-silicone.webm',
       gearbox: '/videos/gearbox/m-seal-rtv-silicone.webm',
       pump: '/videos/pump/m-seal-rtv-silicone.webm',
     },
@@ -171,6 +179,7 @@ export const PRODUCTS = [
     videos: {
       motor: '/videos/motor/steelgrip.webm',
       compressor: '/videos/compressor/steelgrip.webm',
+      gearbox: '/videos/motor/steelgrip.webm',
       pump: '/videos/pump/steelgrip.webm',
     },
     note: 'Ensure power is isolated before wrapping electrical conductors or terminal box wiring.',
@@ -192,7 +201,10 @@ export const PRODUCTS = [
     aliases: ['fevikwik 243', 'fevikwik'],
     title: 'Fevikwik 243 (Instant Cyanoacrylate Adhesive)',
     videos: {
+      motor: '/videos/gearbox/fevikwik-243.webm',
+      compressor: '/videos/gearbox/fevikwik-243.webm',
       gearbox: '/videos/gearbox/fevikwik-243.webm',
+      pump: '/videos/gearbox/fevikwik-243.webm',
     },
     note: 'Apply sparingly to one surface and press parts together for a few seconds for instant bonding.',
     features: [
@@ -213,7 +225,10 @@ export const PRODUCTS = [
     aliases: ['m-seal metal mend', 'metal mend'],
     title: 'M-Seal Metal Mend (Steelputty)',
     videos: {
+      motor: '/videos/gearbox/m-seal-metal-mend.webm',
+      compressor: '/videos/gearbox/m-seal-metal-mend.webm',
       gearbox: '/videos/gearbox/m-seal-metal-mend.webm',
+      pump: '/videos/gearbox/m-seal-metal-mend.webm',
     },
     image: '/images/products/m-seal-metal-mend.webp',
     note: 'Knead the two-part putty until uniform in color before pressing onto clean, roughened metal surfaces.',
@@ -284,6 +299,7 @@ export const PRODUCTS = [
     videos: {
       motor: '/videos/motor/wd40-contact-cleaner.webm',
       compressor: '/videos/compressor/wd40-contact-cleaner.webm',
+      gearbox: '/videos/motor/wd40-contact-cleaner.webm',
       pump: '/videos/pump/wd40-contact-cleaner.webm',
     },
     note: 'Disconnect power before spraying on electrical contacts and allow to dry completely before re-energizing.',
