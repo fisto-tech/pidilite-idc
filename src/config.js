@@ -26,7 +26,7 @@ export const catalogue = {
     { src: '/pages/compressor-maintenance.svg', title: 'Compressor' },
     { src: '/pages/gearbox-maintenance.svg', title: 'Gearbox' },
     { src: '/pages/pump-maintenance.svg', title: 'Pump' },
-    { src: '/pages/contact.svg', title: 'Contact' },
+    { src: '/pages/contact-new.svg', title: 'Contact' },
   ],
 
   /**
