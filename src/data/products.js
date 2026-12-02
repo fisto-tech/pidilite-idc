@@ -13,6 +13,7 @@ export const PRODUCTS = [
     videos: {
       motor: '/videos/motor/fevicol-anr-243.webm',
       gearbox: '/videos/gearbox/fevicol-anr-243.webm',
+      pump: '/videos/pump/fevicol-anr-243.webm',
     },
     note: 'Use on suitable metal threaded fasteners. Ensure surfaces are clean and free from heavy grease for optimal anaerobic curing.',
     features: [
@@ -75,6 +76,10 @@ export const PRODUCTS = [
     title: 'Fevicol ANR 574 PTDS (Anaerobic Flange Sealant)',
     image: '/images/products/fevicol-anr-574.webp',
     video: '/videos/motor/fevicol-anr-574.webm',
+    videos: {
+      motor: '/videos/motor/fevicol-anr-574.webm',
+      gearbox: '/videos/gearbox/fevicol-anr-574.webm',
+    },
     note: 'Apply a continuous bead on one flange face and assemble immediately. Cures anaerobically between metal flanges.',
     features: [
       { icon: 'mdi:lock-outline', feature: 'Medium-strength anaerobic sealant', benefit: 'Creates reliable sealing while allowing maintenance disassembly' },
@@ -93,7 +98,7 @@ export const PRODUCTS = [
     key: 'fevicol-anr-577',
     aliases: ['fevicol anr 577', 'anr 577', '577 ptds'],
     title: 'Fevicol ANR 577 (Thread Sealant)',
-    image: '/images/products/fevicol-anr-577.webp',
+    image: '/images/products/fevicol-anr-577.jpg',
     note: 'Apply to male threads and assemble. Can be dismantled using normal hand tools during maintenance.',
     features: [
       { icon: 'mdi:lock-outline', feature: 'Medium-strength thread sealant', benefit: 'Locks and seals threaded connections' },
@@ -116,6 +121,7 @@ export const PRODUCTS = [
     image: '/images/products/rtv-silicone.webp',
     videos: {
       gearbox: '/videos/gearbox/m-seal-rtv-silicone.webm',
+      pump: '/videos/pump/m-seal-rtv-silicone.webm',
     },
     note: 'Neutral cure formulation is non-corrosive to metal components. Forms a flexible in-place gasket.',
     features: [
@@ -140,6 +146,7 @@ export const PRODUCTS = [
       motor: '/videos/motor/rustolene.webm',
       compressor: '/videos/compressor/rustolene.webm',
       gearbox: '/videos/gearbox/rustolene.webm',
+      pump: '/videos/pump/rustolene.webm',
     },
     note: 'Spray onto seized or rusted fasteners and allow a few minutes for penetration before dismantling.',
     features: [
@@ -164,6 +171,7 @@ export const PRODUCTS = [
     videos: {
       motor: '/videos/motor/steelgrip.webm',
       compressor: '/videos/compressor/steelgrip.webm',
+      pump: '/videos/pump/steelgrip.webm',
     },
     note: 'Ensure power is isolated before wrapping electrical conductors or terminal box wiring.',
     features: [
@@ -276,6 +284,7 @@ export const PRODUCTS = [
     videos: {
       motor: '/videos/motor/wd40-contact-cleaner.webm',
       compressor: '/videos/compressor/wd40-contact-cleaner.webm',
+      pump: '/videos/pump/wd40-contact-cleaner.webm',
     },
     note: 'Disconnect power before spraying on electrical contacts and allow to dry completely before re-energizing.',
     features: [

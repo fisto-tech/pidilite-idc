@@ -68,7 +68,12 @@ export default function ProductModal({ product, onClose }) {
       : product.pageSrc?.includes('pump')
         ? 'pump'
         : 'motor';
-  const videoSrc = product.video || matched?.videos?.[category] || matched?.video;
+  const fallbackVideo = matched?.videos ? Object.values(matched.videos)[0] : undefined;
+  const videoSrc =
+    product.video ||
+    matched?.videos?.[category] ||
+    matched?.video ||
+    fallbackVideo;
   const videoStartTime = product.videoStartTime ?? matched?.videoStartTime ?? 0;
 
   return () => window.removeEventListener('keydown', onKey);
@@ -94,7 +99,12 @@ export default function ProductModal({ product, onClose }) {
       : product.pageSrc?.includes('pump')
         ? 'pump'
         : 'motor';
-  const videoSrc = product.video || matched?.videos?.[category] || matched?.video;
+  const fallbackVideo = matched?.videos ? Object.values(matched.videos)[0] : undefined;
+  const videoSrc =
+    product.video ||
+    matched?.videos?.[category] ||
+    matched?.video ||
+    fallbackVideo;
   const videoStartTime = product.videoStartTime ?? matched?.videoStartTime ?? 0;
 
   return (
@@ -118,13 +128,7 @@ export default function ProductModal({ product, onClose }) {
 
         <div className="product-modal__shell">
           <div className="product-modal__media">
-            {useImage ? (
-              <img
-                src={product.image || matched?.image || product.pageSrc || '/pages/motor-maintenance.svg'}
-                alt={displayTitle}
-                className="product-modal__img"
-              />
-            ) : videoSrc ? (
+            {videoSrc ? (
               <video
                 key={videoSrc}
                 src={videoSrc}
