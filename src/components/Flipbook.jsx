@@ -13,6 +13,7 @@ export default function Flipbook({
   focusGroup,
   onToast,
   onCardClick,
+  onFirstPageReady,
 }) {
   const stageRef = useRef(null);
   const turnContainerRef = useRef(null);
@@ -440,6 +441,7 @@ export default function Flipbook({
                   pendingReveal={!currentPages.includes(idx)}
                   revealTrigger={revealCount}
                   onCardClick={onCardClick}
+                  onReady={idx === 0 ? onFirstPageReady : undefined}
                   style={{ width: '100%', height: '100%', position: 'absolute', inset: 0 }}
                 />
               </div>

@@ -45,6 +45,7 @@ export default function App() {
   const [selectedCard, setSelectedCard] = useState(null);
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [homeReady, setHomeReady] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() =>
     typeof window !== 'undefined'
       ? window.matchMedia('(max-width: 1024px) and (orientation: landscape)').matches
@@ -60,26 +61,19 @@ export default function App() {
 
   useEffect(() => {
     let minDone = false;
-    let pageLoaded = document.readyState === 'complete';
     const tryHide = () => {
-      if (minDone && pageLoaded) setLoading(false);
+      if (minDone && homeReady) setLoading(false);
     };
     const minTimer = setTimeout(() => {
       minDone = true;
       tryHide();
     }, 900);
-    const maxTimer = setTimeout(() => setLoading(false), 3500);
-    const onLoad = () => {
-      pageLoaded = true;
-      tryHide();
-    };
-    if (!pageLoaded) window.addEventListener('load', onLoad, { once: true });
+    const maxTimer = setTimeout(() => setLoading(false), 5000);
     return () => {
       clearTimeout(minTimer);
       clearTimeout(maxTimer);
-      window.removeEventListener('load', onLoad);
     };
-  }, []);
+  }, [homeReady]);
   const toastTimer = useRef(null);
 
   const flip = useFlipbook(pages.length, { duration: 860 });
@@ -521,6 +515,7 @@ export default function App() {
         focusGroup={focusGroup}
         onToast={showToast}
         onCardClick={setSelectedProduct}
+        onFirstPageReady={() => setHomeReady(true)}
       />
 
       {/* Table of Contents Popup Modal */}
