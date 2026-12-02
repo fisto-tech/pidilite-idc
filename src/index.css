@@ -901,6 +901,21 @@ button { font-family: inherit; }
   .navbtn--next { right: calc(50% - 52px); }
 }
 
+@media (max-width: 1024px) and (orientation: landscape) {
+  .stage {
+    padding: 0 28px;
+  }
+  .navbtn {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+  }
+  .navbtn--prev { left: 6px; }
+  .navbtn--next { right: 6px; }
+}
+
 @media (max-width: 480px) {
   .toolbar { gap: 2px; padding: 3px; }
   .tool { padding: 0 7px; height: 28px; }
@@ -1821,7 +1836,7 @@ button { font-family: inherit; }
 .product-modal__img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
@@ -2257,7 +2272,12 @@ button { font-family: inherit; }
     width: 100%;
   }
 
+  .product-modal__info,
+  .product-modal__table,
   .product-modal__tbody {
+    flex-shrink: 0;
+    min-height: auto;
+    height: auto;
     max-height: none;
     overflow-y: visible;
   }

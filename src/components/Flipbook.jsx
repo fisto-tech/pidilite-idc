@@ -44,8 +44,8 @@ export default function Flipbook({
     if (!el) return;
 
     const measure = () => {
-      const padX = isWide ? 120 : 16;
-      const padY = isWide ? 4 : 16;
+      const padX = isWide ? 120 : 8;
+      const padY = 4;
       const availW = Math.max(240, el.clientWidth - padX);
       const availH = Math.max(200, el.clientHeight - padY);
 
@@ -60,9 +60,8 @@ export default function Flipbook({
         h = w / PAGE_RATIO;
       }
 
-      const scale = window.innerWidth <= 768 ? 0.86 : 1;
-      const nw = Math.round(w * scale);
-      const nh = Math.round(h * scale);
+      const nw = Math.round(w);
+      const nh = Math.round(h);
       setPageSize({ w: nw, h: nh });
 
       // Resize turn.js instance if initialized
@@ -77,11 +76,20 @@ export default function Flipbook({
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     window.addEventListener('resize', measure);
+    const onOrientationChange = () => {
+      setTimeout(measure, 120);
+      setTimeout(measure, 300);
+    };
+    window.addEventListener('orientationchange', onOrientationChange);
     const onBookPointerDown = (e) => {
     cornerClickRef.current = { x: e.clientX, y: e.clientY };
   };
 
   const onBookPointerUp = (e) => {
+    if (window.matchMedia('(max-width: 1024px) and (orientation: landscape)').matches) {
+      cornerClickRef.current = null;
+      return;
+    }
     const start = cornerClickRef.current;
     cornerClickRef.current = null;
     if (!start || !turnContainerRef.current) return;
@@ -107,6 +115,7 @@ export default function Flipbook({
   return () => {
       ro.disconnect();
       window.removeEventListener('resize', measure);
+      window.removeEventListener('orientationchange', onOrientationChange);
     };
   }, [isWide]);
 
@@ -149,6 +158,10 @@ export default function Flipbook({
   };
 
   const onBookPointerUp = (e) => {
+    if (window.matchMedia('(max-width: 1024px) and (orientation: landscape)').matches) {
+      cornerClickRef.current = null;
+      return;
+    }
     const start = cornerClickRef.current;
     cornerClickRef.current = null;
     if (!start || !turnContainerRef.current) return;
@@ -229,6 +242,10 @@ export default function Flipbook({
   };
 
   const onBookPointerUp = (e) => {
+    if (window.matchMedia('(max-width: 1024px) and (orientation: landscape)').matches) {
+      cornerClickRef.current = null;
+      return;
+    }
     const start = cornerClickRef.current;
     cornerClickRef.current = null;
     if (!start || !turnContainerRef.current) return;
@@ -306,6 +323,10 @@ export default function Flipbook({
   };
 
   const onBookPointerUp = (e) => {
+    if (window.matchMedia('(max-width: 1024px) and (orientation: landscape)').matches) {
+      cornerClickRef.current = null;
+      return;
+    }
     const start = cornerClickRef.current;
     cornerClickRef.current = null;
     if (!start || !turnContainerRef.current) return;

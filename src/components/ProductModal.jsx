@@ -96,10 +96,9 @@ export default function ProductModal({ product, onClose }) {
         <div className="product-modal__shell">
           <div className="product-modal__media">
             <video
-              src={product.video || 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4'}
+              src={product.video || matched?.video || 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4'}
               autoPlay
               loop
-              muted
               playsInline
               controls
               className="product-modal__img"

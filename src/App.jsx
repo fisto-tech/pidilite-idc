@@ -36,6 +36,7 @@ export default function App() {
   const [bgmOn, setBgmOn] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const bgmRef = useRef(null);
+  const pageFlipAudioRef = useRef(null);
   const [autoplay, setAutoplay] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [focusGroup, setFocusGroup] = useState(null);
@@ -44,7 +45,18 @@ export default function App() {
   const [selectedCard, setSelectedCard] = useState(null);
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(max-width: 1024px) and (orientation: landscape)').matches
+      : false
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 1024px) and (orientation: landscape)');
+    const onChange = (e) => setSidebarCollapsed(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 750);
@@ -105,6 +117,25 @@ export default function App() {
     };
   }, []);
 
+  useEffect(() => {
+    const audio = new Audio('/pageflip.mp3');
+    audio.volume = 0.6;
+    audio.preload = 'auto';
+    pageFlipAudioRef.current = audio;
+    return () => {
+      audio.pause();
+      pageFlipAudioRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!flip.isAnimating) return;
+    const audio = pageFlipAudioRef.current;
+    if (!audio) return;
+    audio.currentTime = 0;
+    audio.play().catch(() => {});
+  }, [flip.isAnimating]);
+
   const toggleBgm = useCallback(() => {
     const audio = bgmRef.current;
     if (!audio) return;
@@ -124,8 +155,14 @@ export default function App() {
 
   const toggleFullscreen = useCallback(() => {
     if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen?.().catch(() => {});
+      document.documentElement
+        .requestFullscreen?.()
+        .then(() => {
+          window.screen?.orientation?.lock?.('landscape').catch(() => {});
+        })
+        .catch(() => {});
     } else {
+      window.screen?.orientation?.unlock?.();
       document.exitFullscreen?.().catch(() => {});
     }
   }, []);
@@ -322,7 +359,7 @@ export default function App() {
           aria-label="Expand sidebar"
           title="Expand sidebar"
         >
-          <iconify-icon icon="mdi:chevron-right" width="20" height="20" />
+          <iconify-icon icon="mdi:menu" width="20" height="20" />
         </button>
       )}
 

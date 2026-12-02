@@ -8,6 +8,7 @@ export const PRODUCTS = [
     key: 'fevicol-anr-243',
     aliases: ['fevicol anr 243', 'fevicol anr 243 m', 'anr 243'],
     title: 'Fevicol ANR 243 M (Medium Strength Threadlocker)',
+    video: '/videos/motor/Fevicol Anr 243.webm',
     note: 'Use on suitable metal threaded fasteners. Ensure surfaces are clean and free from heavy grease for optimal anaerobic curing.',
     features: [
       { icon: 'mdi:lock-outline', feature: 'Medium-strength anaerobic threadlocker', benefit: 'Secures threaded fasteners while allowing future dismantling with standard tools' },
@@ -62,6 +63,7 @@ export const PRODUCTS = [
     key: 'fevicol-anr-574',
     aliases: ['fevicol anr 574', 'anr 574', '574 ptds'],
     title: 'Fevicol ANR 574 PTDS (Anaerobic Flange Sealant)',
+    video: '/videos/motor/574.webm',
     note: 'Apply a continuous bead on one flange face and assemble immediately. Cures anaerobically between metal flanges.',
     features: [
       { icon: 'mdi:lock-outline', feature: 'Medium-strength anaerobic sealant', benefit: 'Creates reliable sealing while allowing maintenance disassembly' },
@@ -116,6 +118,7 @@ export const PRODUCTS = [
     key: 'rustolene',
     aliases: ['rustolene'],
     title: 'Rustolene (Rust Disintegrator)',
+    video: '/videos/motor/Rustolene.webm',
     note: 'Spray onto seized or rusted fasteners and allow a few minutes for penetration before dismantling.',
     features: [
       { icon: 'mdi:lock-open-outline', feature: 'Excellent penetrating properties', benefit: 'Loosens seized nuts, bolts and threaded parts' },
@@ -134,6 +137,7 @@ export const PRODUCTS = [
     key: 'steelgrip',
     aliases: ['steelgrip', 'steelgrip + tds', 'steel grip'],
     title: 'STEELGRIP + TDS (PVC Electrical Insulation Tape)',
+    video: '/videos/motor/Steelgrip.webm',
     note: 'Ensure power is isolated before wrapping electrical conductors or terminal box wiring.',
     features: [
       { icon: 'mdi:flash-outline', feature: 'Excellent electrical insulation', benefit: 'Protects against electrical short circuits' },
@@ -206,6 +210,7 @@ export const PRODUCTS = [
     key: 'wd-40',
     aliases: ['wd-40', 'wd40'],
     title: 'WD-40 (Multi-Use Product)',
+    video: '/videos/motor/Wd40.webm',
     note: 'Use on suitable external motor components with the power disconnected. WD-40 Multi-Use Product is not a replacement for dedicated motor bearing grease.',
     features: [
       { icon: 'mdi:lock-open-outline', feature: 'Penetrates Stuck Parts', benefit: 'Frees seized nuts, bolts and mechanisms' },
@@ -224,6 +229,7 @@ export const PRODUCTS = [
     key: 'wd-40-contact-cleaner',
     aliases: ['wd-40 specialist', 'contact cleaner'],
     title: 'WD-40 Specialist® Contact Cleaner (Electrical Cleaner)',
+    video: '/videos/motor/Contact Cleaner.webm',
     note: 'Disconnect power before spraying on electrical contacts and allow to dry completely before re-energizing.',
     features: [
       { icon: 'mdi:flash-outline', feature: 'Cleans Sensitive Electronic Equipment', benefit: 'Removes contaminants that cause poor electrical contact and equipment malfunction.' },
