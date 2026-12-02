@@ -250,6 +250,7 @@ export const PRODUCTS = [
     videos: {
       motor: '/videos/motor/wd40.webm',
       gearbox: '/videos/gearbox/wd40.webm',
+      pump: '/videos/pump/wd40.webm',
     },
     note: 'Use on suitable external motor components with the power disconnected. WD-40 Multi-Use Product is not a replacement for dedicated motor bearing grease.',
     features: [
