@@ -1610,24 +1610,24 @@ button { font-family: inherit; }
 }
 
 .page-svg--reveal [data-group-id^="product_card"] {
-  animation: productCardReveal 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: productCardReveal 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.page-svg--reveal [data-group-id="product_card_1"]    { animation-delay: 0.80s; }
-.page-svg--reveal [data-group-id="product_card_2"]    { animation-delay: 1.37s; }
-.page-svg--reveal [data-group-id="product_card_3"]    { animation-delay: 1.94s; }
-.page-svg--reveal [data-group-id="product_card_4"]    { animation-delay: 2.51s; }
-.page-svg--reveal [data-group-id="product_card_5"]    { animation-delay: 3.08s; }
-.page-svg--reveal [data-group-id="product_card_6"]    { animation-delay: 3.65s; }
-.page-svg--reveal [data-group-id="product_card_7"]    { animation-delay: 4.22s; }
-.page-svg--reveal [data-group-id="product_card_8"]    { animation-delay: 4.79s; }
-.page-svg--reveal [data-group-id="product_card_8_2"]  { animation-delay: 5.05s; }
-.page-svg--reveal [data-group-id="product_card_9"]    { animation-delay: 5.36s; }
-.page-svg--reveal [data-group-id="product_card_10"]   { animation-delay: 5.93s; }
-.page-svg--reveal [data-group-id="product_card_11"]   { animation-delay: 6.50s; }
-.page-svg--reveal [data-group-id="product_card_2_2"]  { animation-delay: 6.50s; }
-.page-svg--reveal [data-group-id="product_card_11_2"] { animation-delay: 7.07s; }
-.page-svg--reveal [data-group-id="product_card_12"]   { animation-delay: 7.07s; }
+.page-svg--reveal [data-group-id="product_card_1"]    { animation-delay: 0.45s; }
+.page-svg--reveal [data-group-id="product_card_2"]    { animation-delay: 0.75s; }
+.page-svg--reveal [data-group-id="product_card_3"]    { animation-delay: 1.05s; }
+.page-svg--reveal [data-group-id="product_card_4"]    { animation-delay: 1.35s; }
+.page-svg--reveal [data-group-id="product_card_5"]    { animation-delay: 1.65s; }
+.page-svg--reveal [data-group-id="product_card_6"]    { animation-delay: 1.95s; }
+.page-svg--reveal [data-group-id="product_card_7"]    { animation-delay: 2.25s; }
+.page-svg--reveal [data-group-id="product_card_8"]    { animation-delay: 2.55s; }
+.page-svg--reveal [data-group-id="product_card_8_2"]  { animation-delay: 2.70s; }
+.page-svg--reveal [data-group-id="product_card_9"]    { animation-delay: 2.85s; }
+.page-svg--reveal [data-group-id="product_card_10"]   { animation-delay: 3.15s; }
+.page-svg--reveal [data-group-id="product_card_11"]   { animation-delay: 3.45s; }
+.page-svg--reveal [data-group-id="product_card_2_2"]  { animation-delay: 3.45s; }
+.page-svg--reveal [data-group-id="product_card_11_2"] { animation-delay: 3.75s; }
+.page-svg--reveal [data-group-id="product_card_12"]   { animation-delay: 3.75s; }
 
 @keyframes productCardReveal {
   from {
@@ -1691,8 +1691,8 @@ button { font-family: inherit; }
 .page-svg--reveal [data-group-id^="dashed_lines_"],
 .page-svg--reveal [id^="dashed_lines_"] {
   animation:
-    dashedReveal 0.25s cubic-bezier(0.16, 1, 0.3, 1) 1.12s both,
-    dashedPulse 1.6s ease-in-out 1.45s infinite;
+    dashedReveal 0.16s cubic-bezier(0.16, 1, 0.3, 1) 0.61s both,
+    dashedPulse 1.6s ease-in-out 0.80s infinite;
 }
 
 .page-svg--reveal [data-group-id="dashed_lines_1"],

@@ -2,21 +2,21 @@ import React, { useEffect, useRef, useState } from 'react';
 import { loadSvg } from '../lib/svgLoader';
 
 const CARD_DELAYS = {
-  product_card_1: 0.80,
-  product_card_2: 1.37,
-  product_card_3: 1.94,
-  product_card_4: 2.51,
-  product_card_5: 3.08,
-  product_card_6: 3.65,
-  product_card_7: 4.22,
-  product_card_8: 4.79,
-  product_card_8_2: 5.05,
-  product_card_9: 5.36,
-  product_card_10: 5.93,
-  product_card_11: 6.50,
-  product_card_2_2: 6.50,
-  product_card_11_2: 7.07,
-  product_card_12: 7.07,
+  product_card_1: 0.45,
+  product_card_2: 0.75,
+  product_card_3: 1.05,
+  product_card_4: 1.35,
+  product_card_5: 1.65,
+  product_card_6: 1.95,
+  product_card_7: 2.25,
+  product_card_8: 2.55,
+  product_card_8_2: 2.70,
+  product_card_9: 2.85,
+  product_card_10: 3.15,
+  product_card_11: 3.45,
+  product_card_2_2: 3.45,
+  product_card_11_2: 3.75,
+  product_card_12: 3.75,
 };
 
 function syncDashedLineDelays(svg) {
@@ -50,7 +50,7 @@ function syncDashedLineDelays(svg) {
         }
       }
     }
-    line.style.animationDelay = `${(best.delay + 0.32).toFixed(2)}s, ${(best.delay + 0.65).toFixed(2)}s`;
+    line.style.animationDelay = `${(best.delay + 0.16).toFixed(2)}s, ${(best.delay + 0.35).toFixed(2)}s`;
   });
 }
 
