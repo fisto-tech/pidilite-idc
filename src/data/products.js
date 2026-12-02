@@ -8,7 +8,8 @@ export const PRODUCTS = [
     key: 'fevicol-anr-243',
     aliases: ['fevicol anr 243', 'fevicol anr 243 m', 'anr 243'],
     title: 'Fevicol ANR 243 M (Medium Strength Threadlocker)',
-    video: '/videos/motor/Fevicol Anr 243.webm',
+    image: '/images/products/fevicol-anr-243.webp',
+    video: '/videos/motor/fevicol-anr-243.webm',
     note: 'Use on suitable metal threaded fasteners. Ensure surfaces are clean and free from heavy grease for optimal anaerobic curing.',
     features: [
       { icon: 'mdi:lock-outline', feature: 'Medium-strength anaerobic threadlocker', benefit: 'Secures threaded fasteners while allowing future dismantling with standard tools' },
@@ -27,6 +28,8 @@ export const PRODUCTS = [
     key: 'araldite-standard-in',
     aliases: ['araldite', 'araldite standard', 'araldite standard in'],
     title: 'Araldite® Standard IN (Two Component Epoxy Adhesive)',
+    image: '/images/products/araldite.webp',
+    image: '/images/motor/araldite-standard.png',
     note: 'Mix resin and hardener thoroughly in equal parts before application. Allow full cure for maximum structural strength.',
     features: [
       { icon: 'mdi:square-outline', feature: 'High shear strength', benefit: 'Strong structural bonding capability' },
@@ -63,7 +66,8 @@ export const PRODUCTS = [
     key: 'fevicol-anr-574',
     aliases: ['fevicol anr 574', 'anr 574', '574 ptds'],
     title: 'Fevicol ANR 574 PTDS (Anaerobic Flange Sealant)',
-    video: '/videos/motor/574.webm',
+    image: '/images/products/fevicol-anr-574.webp',
+    video: '/videos/motor/fevicol-anr-574.webm',
     note: 'Apply a continuous bead on one flange face and assemble immediately. Cures anaerobically between metal flanges.',
     features: [
       { icon: 'mdi:lock-outline', feature: 'Medium-strength anaerobic sealant', benefit: 'Creates reliable sealing while allowing maintenance disassembly' },
@@ -82,6 +86,7 @@ export const PRODUCTS = [
     key: 'fevicol-anr-577',
     aliases: ['fevicol anr 577', 'anr 577', '577 ptds'],
     title: 'Fevicol ANR 577 (Thread Sealant)',
+    image: '/images/products/fevicol-anr-577.webp',
     note: 'Apply to male threads and assemble. Can be dismantled using normal hand tools during maintenance.',
     features: [
       { icon: 'mdi:lock-outline', feature: 'Medium-strength thread sealant', benefit: 'Locks and seals threaded connections' },
@@ -100,6 +105,8 @@ export const PRODUCTS = [
     key: 'm-seal-rtv-silicone',
     aliases: ['m-seal rtv', 'rtv silicone', 'm seal rtv'],
     title: 'M-SEAL RTV SILICONE (RTV Silicone Sealant)',
+    image: '/images/products/rtv-silicone.webp',
+    image: '/images/motor/m-seal-rtv-silicone.png',
     note: 'Neutral cure formulation is non-corrosive to metal components. Forms a flexible in-place gasket.',
     features: [
       { icon: 'mdi:wrench-outline', feature: 'Single-component RTV sealant', benefit: 'Ready to use, no mixing required' },
@@ -118,7 +125,11 @@ export const PRODUCTS = [
     key: 'rustolene',
     aliases: ['rustolene'],
     title: 'Rustolene (Rust Disintegrator)',
-    video: '/videos/motor/Rustolene.webm',
+    video: '/videos/motor/rustolene.webm',
+    videos: {
+      motor: '/videos/motor/rustolene.webm',
+      compressor: '/videos/compressor/rustolene.webm',
+    },
     note: 'Spray onto seized or rusted fasteners and allow a few minutes for penetration before dismantling.',
     features: [
       { icon: 'mdi:lock-open-outline', feature: 'Excellent penetrating properties', benefit: 'Loosens seized nuts, bolts and threaded parts' },
@@ -137,7 +148,12 @@ export const PRODUCTS = [
     key: 'steelgrip',
     aliases: ['steelgrip', 'steelgrip + tds', 'steel grip'],
     title: 'STEELGRIP + TDS (PVC Electrical Insulation Tape)',
-    video: '/videos/motor/Steelgrip.webm',
+    image: '/images/products/steelgrip.webp',
+    video: '/videos/motor/steelgrip.webm',
+    videos: {
+      motor: '/videos/motor/steelgrip.webm',
+      compressor: '/videos/compressor/steelgrip.webm',
+    },
     note: 'Ensure power is isolated before wrapping electrical conductors or terminal box wiring.',
     features: [
       { icon: 'mdi:flash-outline', feature: 'Excellent electrical insulation', benefit: 'Protects against electrical short circuits' },
@@ -174,6 +190,7 @@ export const PRODUCTS = [
     key: 'm-seal-metal-mend',
     aliases: ['m-seal metal mend', 'metal mend'],
     title: 'M-Seal Metal Mend (Steelputty)',
+    image: '/images/products/m-seal-metal-mend.webp',
     note: 'Knead the two-part putty until uniform in color before pressing onto clean, roughened metal surfaces.',
     features: [
       { icon: 'mdi:nut', feature: 'Strong & Durable Bond', benefit: 'Provides long-lasting repair on metal components' },
@@ -192,6 +209,7 @@ export const PRODUCTS = [
     key: 'flexkwik-industrial',
     aliases: ['flexkwik', 'flexkwik industrial'],
     title: 'Flexkwik Industrial (Instant Adhesive - Cyano)',
+    image: '/images/products/flexkwik-industrial.webp',
     note: 'Ideal for precision, close-fitting parts. Ensure surfaces are clean and dry before bonding.',
     features: [
       { icon: 'mdi:flash-outline', feature: 'Sets in Seconds', benefit: 'Enables rapid maintenance and repairs' },
@@ -210,7 +228,7 @@ export const PRODUCTS = [
     key: 'wd-40',
     aliases: ['wd-40', 'wd40'],
     title: 'WD-40 (Multi-Use Product)',
-    video: '/videos/motor/Wd40.webm',
+    video: '/videos/motor/wd40.webm',
     note: 'Use on suitable external motor components with the power disconnected. WD-40 Multi-Use Product is not a replacement for dedicated motor bearing grease.',
     features: [
       { icon: 'mdi:lock-open-outline', feature: 'Penetrates Stuck Parts', benefit: 'Frees seized nuts, bolts and mechanisms' },
@@ -229,7 +247,12 @@ export const PRODUCTS = [
     key: 'wd-40-contact-cleaner',
     aliases: ['wd-40 specialist', 'contact cleaner'],
     title: 'WD-40 Specialist® Contact Cleaner (Electrical Cleaner)',
-    video: '/videos/motor/Contact Cleaner.webm',
+    image: '/images/products/wdo-speciallist.webp',
+    video: '/videos/motor/wd40-contact-cleaner.webm',
+    videos: {
+      motor: '/videos/motor/wd40-contact-cleaner.webm',
+      compressor: '/videos/compressor/wd40-contact-cleaner.webm',
+    },
     note: 'Disconnect power before spraying on electrical contacts and allow to dry completely before re-energizing.',
     features: [
       { icon: 'mdi:flash-outline', feature: 'Cleans Sensitive Electronic Equipment', benefit: 'Removes contaminants that cause poor electrical contact and equipment malfunction.' },
@@ -260,3 +283,43 @@ export function findProductByTitle(rawTitle = '') {
   ) || null;
 }
 
+
+const IMAGE_ONLY_BY_ASSET = {
+  motor: [
+    'araldite-standard-in',
+    'm-seal-metal-mend',
+    'fevicol-anr-577',
+    'flexkwik-industrial',
+    'm-seal-rtv-silicone',
+  ],
+  pump: [
+    'araldite-standard-in',
+    'm-seal-metal-mend',
+    'fevicol-anr-577',
+    'flexkwik-industrial',
+    'fevicol-anr-574',
+  ],
+  gearbox: [
+    'araldite-standard-in',
+    'steelgrip',
+    'wd-40-contact-cleaner',
+    'm-seal-rtv-silicone',
+  ],
+  compressor: [
+    'fevicol-anr-243',
+    'm-seal-rtv-silicone',
+    'm-seal-metal-mend',
+    'fevicol-anr-577',
+    'fevicol-anr-574',
+  ],
+};
+
+export function shouldUseImageForProduct(pageSrc = '', productKey = '') {
+  if (!pageSrc || !productKey) return false;
+  const s = pageSrc.toLowerCase();
+  const asset = ['motor', 'pump', 'gearbox', 'compressor'].find((a) =>
+    s.includes(a)
+  );
+  if (!asset) return false;
+  return IMAGE_ONLY_BY_ASSET[asset].includes(productKey);
+}

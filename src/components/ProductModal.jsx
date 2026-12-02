@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { findProductByTitle } from '../data/products';
+import { findProductByTitle, shouldUseImageForProduct } from '../data/products';
 
 const DEFAULT_FEATURES = [
   {
@@ -67,6 +67,7 @@ export default function ProductModal({ product, onClose }) {
   if (!product) return null;
 
   const matched = findProductByTitle(product.title);
+  const useImage = shouldUseImageForProduct(product.pageSrc, matched?.key);
   const features = product.features || matched?.features || DEFAULT_FEATURES;
   const displayTitle = matched?.title || product.title || 'Product';
   const note =
@@ -95,14 +96,37 @@ export default function ProductModal({ product, onClose }) {
 
         <div className="product-modal__shell">
           <div className="product-modal__media">
-            <video
-              src={product.video || matched?.video || 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4'}
-              autoPlay
-              loop
-              playsInline
-              controls
-              className="product-modal__img"
-            />
+            {useImage ? (
+              <img
+                src={product.image || matched?.image || product.pageSrc || '/pages/motor-maintenance.svg'}
+                alt={displayTitle}
+                className="product-modal__img"
+              />
+            ) : (product.video || (product.pageSrc?.includes('compressor') && matched?.videos?.compressor) || matched?.video) ? (
+              <video
+                src={product.video || (product.pageSrc?.includes('compressor') && matched?.videos?.compressor) || matched?.video}
+                autoPlay
+                loop
+                playsInline
+                controls
+                className="product-modal__img"
+              />
+            ) : (product.image || matched?.image) ? (
+              <img
+                src={product.image || matched?.image}
+                alt={displayTitle}
+                className="product-modal__img"
+              />
+            ) : (
+              <video
+                src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+                autoPlay
+                loop
+                playsInline
+                controls
+                className="product-modal__img"
+              />
+            )}
           </div>
 
         <div className="product-modal__info">

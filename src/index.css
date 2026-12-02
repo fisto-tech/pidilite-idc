@@ -1806,7 +1806,7 @@ button { font-family: inherit; }
   display: grid;
   grid-template-columns: 1.05fr 1fr;
   gap: clamp(14px, 2vw, 24px);
-  align-items: center;
+  align-items: stretch;
   min-height: 0;
 }
 
@@ -1834,6 +1834,8 @@ button { font-family: inherit; }
 }
 
 .product-modal__img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;

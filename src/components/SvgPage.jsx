@@ -163,6 +163,7 @@ export default function SvgPage({
         id,
         title: texts[0] || id.replace(/_/g, ' '),
         details: texts.slice(1),
+        pageSrc: src,
       });
     } else {
       onCardClick?.(null);
