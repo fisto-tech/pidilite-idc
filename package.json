@@ -21,6 +21,7 @@
     "@vitejs/plugin-react": "^4.3.4",
     "playwright": "^1.49.0",
     "sharp": "^0.35.5",
-    "vite": "^5.4.11"
+    "vite": "^5.4.11",
+    "vite-plugin-pwa": "^2.0.0"
   }
 }

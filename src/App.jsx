@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { catalogue } from './config';
+import { PRODUCTS } from './data/products';
 import { useFlipbook } from './lib/useFlipbook';
 import { registerInlineSvg } from './lib/svgLoader';
 import Flipbook from './components/Flipbook';
@@ -57,6 +58,22 @@ export default function App() {
     const onChange = (e) => setSidebarCollapsed(e.matches);
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  // Preload all product videos in the background for offline stall use
+  useEffect(() => {
+    if (typeof navigator !== 'undefined' && !navigator.onLine) return;
+    const urls = new Set();
+    PRODUCTS.forEach((p) => {
+      if (p.video) urls.add(p.video);
+      if (p.videos) Object.values(p.videos).forEach((u) => u && urls.add(u));
+    });
+    const timer = setTimeout(() => {
+      urls.forEach((url) => {
+        fetch(url).catch(() => {});
+      });
+    }, 2500);
+    return () => clearTimeout(timer);
   }, []);
 
   useEffect(() => {
