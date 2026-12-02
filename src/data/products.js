@@ -249,6 +249,7 @@ export const PRODUCTS = [
     video: '/videos/motor/wd40.webm',
     videos: {
       motor: '/videos/motor/wd40.webm',
+      compressor: '/videos/compressor/compressor-wd40.webm',
       gearbox: '/videos/gearbox/wd40.webm',
       pump: '/videos/pump/wd40.webm',
     },
