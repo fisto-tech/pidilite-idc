@@ -250,6 +250,12 @@ export const PRODUCTS = [
     aliases: ['flexkwik', 'flexkwik industrial'],
     title: 'Flexkwik Industrial (Instant Adhesive - Cyano)',
     image: '/images/products/flexkwik-industrial.webp',
+    videos: {
+      motor: '/videos/compressor/flexkwik-industrial.webm',
+      compressor: '/videos/compressor/flexkwik-industrial.webm',
+      gearbox: '/videos/compressor/flexkwik-industrial.webm',
+      pump: '/videos/compressor/flexkwik-industrial.webm',
+    },
     note: 'Ideal for precision, close-fitting parts. Ensure surfaces are clean and dry before bonding.',
     features: [
       { icon: 'mdi:flash-outline', feature: 'Sets in Seconds', benefit: 'Enables rapid maintenance and repairs' },
@@ -268,11 +274,10 @@ export const PRODUCTS = [
     key: 'wd-40',
     aliases: ['wd-40', 'wd40'],
     title: 'WD-40 (Multi-Use Product)',
-    videoStartTime: 2.5,
     video: '/videos/motor/wd40.webm',
     videos: {
       motor: '/videos/motor/wd40.webm',
-      compressor: '/videos/compressor/compressor-wd40.webm',
+      compressor: '/videos/compressor/wd40.webm',
       gearbox: '/videos/gearbox/wd40.webm',
       pump: '/videos/pump/wd40.webm',
     },
