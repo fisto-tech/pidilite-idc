@@ -146,6 +146,17 @@ export default function SvgPage({
       return;
     }
 
+    const whatsapp = e.target.closest?.('[data-group-id="contact-whatsapp"]');
+    if (whatsapp) {
+      e.preventDefault();
+      e.stopPropagation();
+      const text = encodeURIComponent(
+        'Hello Pidilite GMRO Team, I would like to know more about your Asset Maintenance Program solutions.'
+      );
+      window.open(`https://wa.me/918655800904?text=${text}`, '_blank', 'noopener,noreferrer');
+      return;
+    }
+
     const card = e.target.closest?.('[data-group-id^="product_card"]');
     if (!card || !hostRef.current) return;
     e.stopPropagation();
