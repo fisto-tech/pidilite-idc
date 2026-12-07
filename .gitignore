@@ -5,3 +5,5 @@ dist/
 .env
 .env.*
 tools/.svg-opt-cache.json
+*.zip
+idc.zip
