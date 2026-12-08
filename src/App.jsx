@@ -60,6 +60,19 @@ export default function App() {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
+  // Reload automatically when a new Service Worker takes control
+  useEffect(() => {
+    if (!('serviceWorker' in navigator)) return;
+    let refreshing = false;
+    const onControllerChange = () => {
+      if (refreshing) return;
+      refreshing = true;
+      window.location.reload();
+    };
+    navigator.serviceWorker.addEventListener('controllerchange', onControllerChange);
+    return () => navigator.serviceWorker.removeEventListener('controllerchange', onControllerChange);
+  }, []);
+
   // Preload all product videos in the background for offline stall use
   useEffect(() => {
     if (typeof navigator !== 'undefined' && !navigator.onLine) return;
